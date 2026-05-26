@@ -10,16 +10,24 @@ earlier ones are in place.
 
 **Goal:** Establish the local substrate and the data contracts.
 
-- Stand up the OpenJarvis runtime on local silicon.
+- Stand up the **local inference layer** per
+  [`LOCAL_INFERENCE.md`](./LOCAL_INFERENCE.md): Ollama with the bifurcated
+  Tier A / Tier B model split, persistent VRAM residency, parallel request
+  streams, and JSON-mode enforcement as a hard contract.
+- Stand up the OpenJarvis runtime on local silicon on top of that layer.
 - Provision the encrypted Zone A store for the private knowledge graph.
 - Define the canonical event schema for the integrated memory stream.
 - Define the Neo4j node and edge taxonomy used by the wealth swarm
   (`Thesis`, `Premise`, `Catalyst`, `Instrument`, `Scenario`, `FailureMode`,
   `Rebuttal`, `CodeArtifact`, `Briefing`).
 - Implement the redaction contract as a standalone, testable module.
+- **Do not fine-tune any models at this phase** — see
+  [`LOCAL_INFERENCE.md`](./LOCAL_INFERENCE.md) §6 for the rationale.
 
-**Exit criteria:** A local agent can read/write Zone A, emit events into the
-stream, and a unit-tested redactor refuses to leak personal identifiers.
+**Exit criteria:** The five inference-layer acceptance checks in
+[`LOCAL_INFERENCE.md`](./LOCAL_INFERENCE.md) §7 pass; a local agent can
+read/write Zone A, emit events into the stream; and a unit-tested redactor
+refuses to leak personal identifiers.
 
 ---
 

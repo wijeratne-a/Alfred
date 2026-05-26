@@ -61,6 +61,7 @@ without your explicit approval.
 | --- | --- |
 | [`ARCHITECTURE.md`](./ARCHITECTURE.md) | System layers, data flow, and the hybrid cognitive router. |
 | [`AGENTS.md`](./AGENTS.md) | Background agents and the wealth swarm topology. |
+| [`LOCAL_INFERENCE.md`](./LOCAL_INFERENCE.md) | Ollama setup, bifurcated model tiers, JSON-mode contracts, and the fine-tuning posture. |
 | [`SECURITY.md`](./SECURITY.md) | Local-first posture, data boundaries, and approval gates. |
 | [`ROADMAP.md`](./ROADMAP.md) | Phased delivery plan from ingestion to autonomous synthesis. |
 
