@@ -87,13 +87,25 @@ cloud endpoint.
   See [`LOCAL_INFERENCE.md`](./LOCAL_INFERENCE.md) for the recommended models
   and the persistent-residency configuration.
 
+On macOS, install Ollama with Homebrew if `ollama` is not already on your
+`PATH`:
+
+```bash
+brew install ollama
+brew services start ollama
+```
+
 ### Install
 
 ```bash
-python -m venv .venv
+python3.11 -m venv .venv
 source .venv/bin/activate
 pip install -e .
 ```
+
+If you previously created `.venv` with an older `python` shim and see
+`requires a different Python: 3.9.13 not in '>=3.11'`, recreate the virtualenv
+with `python3.11` before running `pip install -e .`.
 
 ### Pull the default model
 
@@ -112,6 +124,10 @@ dark-fleet tanker activity off a sanctioned port over the last 96 hours."
 
 The script prints a single JSON object on stdout containing the
 `ThesisDraft` and the corresponding `RedTeamReport`. Logs go to stderr.
+
+The default Q8 8B model is intentionally heavy. The first run may spend several
+minutes loading and generating while the model becomes resident. For a faster
+smoke test, pull a smaller local model and override `ALFRED_REASONER_MODEL`.
 
 ### Environment variables
 
