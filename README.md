@@ -69,9 +69,57 @@ without your explicit approval.
 
 ## Status
 
-Alfred is in early design. This repository currently hosts the specification
-and architectural intent. Implementation will follow the phases laid out in
-[`ROADMAP.md`](./ROADMAP.md).
+Alfred is in early design. This repository currently hosts the specification,
+architectural intent, and the first executable scaffolding. Implementation
+follows the phases laid out in [`ROADMAP.md`](./ROADMAP.md).
+
+## Phase-0 Scaffolding
+
+The first runnable artifact is a minimal orchestration script that proves the
+Thesis Architect -> Adversarial Red-Team handoff over Ollama with JSON-mode
+output. It does **not** yet touch Neo4j, the private knowledge graph, or any
+cloud endpoint.
+
+### Prerequisites
+
+- Python `>= 3.11`.
+- A running [Ollama](https://ollama.com) instance with a Tier-A model pulled.
+  See [`LOCAL_INFERENCE.md`](./LOCAL_INFERENCE.md) for the recommended models
+  and the persistent-residency configuration.
+
+### Install
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -e .
+```
+
+### Pull the default model
+
+```bash
+ollama pull llama3:8b-instruct-q8_0
+```
+
+Override the model by setting `ALFRED_REASONER_MODEL` (e.g. `mistral:7b-instruct`).
+
+### Run
+
+```bash
+python scripts/orchestrate.py "Maritime AIS data shows an unusual cluster of \
+dark-fleet tanker activity off a sanctioned port over the last 96 hours."
+```
+
+The script prints a single JSON object on stdout containing the
+`ThesisDraft` and the corresponding `RedTeamReport`. Logs go to stderr.
+
+### Environment variables
+
+| Variable | Purpose | Default |
+| --- | --- | --- |
+| `ALFRED_REASONER_MODEL` | Ollama model tag used for both agents. | `llama3:8b-instruct-q8_0` |
+| `ALFRED_KEEP_ALIVE` | Ollama keep-alive duration (persistent residency). | `24h` |
+| `ALFRED_OLLAMA_HOST` | Optional Ollama host override. | unset |
 
 ---
 
